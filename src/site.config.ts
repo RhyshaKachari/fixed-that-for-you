@@ -20,7 +20,7 @@ export const site = {
     categoryId: '',
   },
 
-  // Feedback page: paste the share link of a Google Form or Tally form here.
-  // Anyone can fill it in without logging in. Leave empty to show an email button only.
-  feedbackForm: '',
+  // Feedback message box: free access key from https://web3forms.com (enter your email, they mail you the key).
+  // Messages then arrive in your inbox. Until it's set, "Send" opens the visitor's email app instead.
+  feedbackKey: '',
 };

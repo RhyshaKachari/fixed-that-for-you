@@ -1,48 +1,87 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../site.config';
-
-const form = site.feedbackForm.trim();
-// Turn a Google Form share link into its embeddable version
-const embed = form.includes('docs.google.com/forms') && !form.includes('embedded=true')
-  ? form.replace(/\/viewform.*$/, '/viewform') + '?embedded=true'
-  : form.includes('tally.so/r/')
-    ? form.replace('tally.so/r/', 'tally.so/embed/') + '?transparentBackground=1&dynamicHeight=1'
-    : form;
-const isTally = embed.includes('tally.so');
-const subject = encodeURIComponent('Feedback on your teardowns');
 ---
-<Base title="Feedback" description="Tell Rhysha what to improve in her product teardowns and reviews.">
+<Base title="Feedback" description="Send Rhysha a message about her product teardowns and reviews.">
   <section class="about read">
     <div class="mono" style="color: var(--mint)">Feedback</div>
     <h1>Help me make these <em class="hl">sharper.</em></h1>
     <div class="prose">
-      <p>I'm learning in public, so honest feedback helps most. Tell me what worked, what didn't, and what you'd change about any teardown or review on this site.</p>
+      <p>I'm learning in public, so honest feedback helps most. Anything you liked, disagreed with, or think I should change, write it here.</p>
     </div>
 
-    <div class="ask-grid">
-      <div class="ask"><div class="mono">Analysis</div><p>Did I miss a reason something works or fails?</p></div>
-      <div class="ask"><div class="mono">Ideas</div><p>Would my improvement actually move the metric?</p></div>
-      <div class="ask"><div class="mono">Writing</div><p>Too long, unclear, or hard to skim anywhere?</p></div>
-      <div class="ask"><div class="mono">Next up</div><p>Which product should I tear down next?</p></div>
-    </div>
-
-    {embed && isTally && (
-      <div class="form-wrap form-tally">
-        <iframe data-tally-src={embed} title="Feedback form" loading="lazy"></iframe>
-        <script is:inline async src="https://tally.so/widgets/embed.js"></script>
+    <form class="msgbox" id="msgbox" data-key={site.feedbackKey} data-email={site.email} novalidate>
+      <label class="sr-only" for="msg">Your message</label>
+      <textarea id="msg" name="message" rows="3" maxlength="2000" placeholder="Write your message…" required></textarea>
+      <div class="msgbox-row">
+        <label class="sr-only" for="from">Your name or email (optional)</label>
+        <input id="from" name="from" type="text" maxlength="120" placeholder="Name or email (optional)" autocomplete="email" />
+        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Send</button>
       </div>
-    )}
-    {embed && !isTally && (
-      <div class="form-wrap">
-        <iframe src={embed} title="Feedback form" loading="lazy">Loading…</iframe>
-      </div>
-    )}
+      <p class="msgbox-status" role="status" aria-live="polite"></p>
+    </form>
 
-    <div class="feedback-actions">
-      <a class="btn btn-primary" href={`mailto:${site.email}?subject=${subject}`}>Email your feedback</a>
-      <a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="noopener">Message me on LinkedIn</a>
-    </div>
-    <p class="hint">To comment on a specific article, use the comments at the end of that article.</p>
+    <p class="hint">Prefer LinkedIn? <a href={site.linkedin} target="_blank" rel="noopener">Message me there.</a></p>
   </section>
 </Base>
+
+<script>
+  const form = document.getElementById('msgbox') as HTMLFormElement;
+  const msg = form.querySelector('textarea')!;
+  const from = form.querySelector<HTMLInputElement>('#from')!;
+  const status = form.querySelector<HTMLElement>('.msgbox-status')!;
+  const btn = form.querySelector<HTMLButtonElement>('button')!;
+  const key = form.dataset.key || '';
+  const email = form.dataset.email || '';
+
+  const say = (text: string, kind = '') => {
+    status.textContent = text;
+    status.dataset.kind = kind;
+  };
+  msg.addEventListener('input', () => say(''));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = msg.value.trim();
+    if (!text) {
+      say('Write a message first.', 'error');
+      msg.focus();
+      return;
+    }
+
+    // No message service set up yet: open the visitor's email app instead
+    if (!key) {
+      const body = encodeURIComponent(text + (from.value ? `\n\n— ${from.value}` : ''));
+      location.href = `mailto:${email}?subject=${encodeURIComponent('Feedback on your teardowns')}&body=${body}`;
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: key,
+          subject: 'New feedback on your portfolio',
+          from_name: 'Portfolio feedback',
+          message: text,
+          from: from.value.trim() || 'Anonymous',
+          page: location.href,
+          botcheck: (form.querySelector('[name=botcheck]') as HTMLInputElement).checked,
+        }),
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error();
+      form.reset();
+      say('Sent. Thank you!', 'ok');
+    } catch {
+      say("Couldn't send. Try again in a moment.", 'error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send';
+    }
+  });
+</script>
