@@ -14,7 +14,7 @@ export const site = {
   // Get these four values from https://giscus.app after the repo is live.
   // Until they're filled in, the like and comment section stays hidden.
   giscus: {
-    repo: 'RhyshaKachari/rhyshakachari.github.io',
+    repo: 'RhyshaKachari/why-it-works',
     repoId: '',
     category: 'Comments',
     categoryId: '',

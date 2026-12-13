@@ -1,7 +1,7 @@
 # Admin page config for Pages CMS (https://app.pagescms.org)
 media:
   input: public/images
-  output: /images
+  output: /images  # site adds /why-it-works automatically
 
 content:
   - name: posts

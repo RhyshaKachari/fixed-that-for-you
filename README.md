@@ -1,6 +1,6 @@
 # Rhysha Kachari · Product teardowns
 
-Portfolio site for product teardowns, reviews and improvement ideas. Built with Astro and hosted on GitHub Pages.
+Portfolio site for product teardowns, reviews and improvement ideas. Built with Astro and hosted on GitHub Pages at https://rhyshakachari.github.io/why-it-works/
 
 - Write and upload articles: https://app.pagescms.org (sign in with GitHub, open this repo)
 - Formatting help: [WRITING-GUIDE.md](WRITING-GUIDE.md)

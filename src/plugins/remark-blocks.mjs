@@ -59,7 +59,11 @@ function rawHast(hName, className, hChildren, props = {}) {
   };
 }
 
-export default function remarkBlocks() {
+export default function remarkBlocks(options = {}) {
+  const base = (options.base || '').replace(/\/$/, '');
+  // Images written as /images/... get the site's base path added automatically
+  const fix = (src) =>
+    src && base && src.startsWith('/') && !src.startsWith(base + '/') ? base + src : src;
   return (tree) => {
     visit(tree, (node, index, parent) => {
       // Leave stray ":word" text alone (e.g. "ratio 3:x")
@@ -77,7 +81,7 @@ export default function remarkBlocks() {
         const img = node.children[0];
         const cap = img.title || '';
         parent.children[index] = rawHast('figure', 'shot', [
-          { type: 'element', tagName: 'img', properties: { src: img.url, alt: img.alt || cap, loading: 'lazy' }, children: [] },
+          { type: 'element', tagName: 'img', properties: { src: fix(img.url), alt: img.alt || cap, loading: 'lazy' }, children: [] },
           ...(cap ? [el('figcaption', null, [txt(cap)])] : []),
         ]);
         return;
@@ -91,7 +95,7 @@ export default function remarkBlocks() {
         const items = list ? list.children : [];
         const pins = parsePins(a.pins, items.length);
         const phoneKids = [
-          { type: 'element', tagName: 'img', properties: { src: a.src, alt: a.alt || a.caption || 'Screenshot', loading: 'lazy' }, children: [] },
+          { type: 'element', tagName: 'img', properties: { src: fix(a.src), alt: a.alt || a.caption || 'Screenshot', loading: 'lazy' }, children: [] },
           ...pins.map(([x, y], i) =>
             el('span', 'pin', [txt(String(i + 1))], { style: `left:${x}%;top:${y}%`, ariaHidden: 'true' })
           ),
@@ -111,7 +115,7 @@ export default function remarkBlocks() {
       if (node.name === 'compare') {
         const side = (src, label, cls) =>
           el('figure', cls, [
-            { type: 'element', tagName: 'img', properties: { src, alt: label, loading: 'lazy' }, children: [] },
+            { type: 'element', tagName: 'img', properties: { src: fix(src), alt: label, loading: 'lazy' }, children: [] },
             el('figcaption', null, [txt(label)]),
           ]);
         parent.children[index] = rawHast('div', 'compare', [
