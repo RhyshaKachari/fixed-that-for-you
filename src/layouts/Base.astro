@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import { site } from '../site.config';
+import { url } from '../lib/utils';
+
+interface Props { title?: string; description?: string }
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · Product teardowns`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#140F24" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+    <header class="nav">
+      <div class="wrap">
+        <a class="logo" href={url('/')}>{site.short}<span>.</span></a>
+        <nav aria-label="Main">
+          <ul>
+            <li><a href={url('/#work')}>Work</a></li>
+            <li class="hide-sm"><a href={url('/#work')} data-filter-link="teardown">Teardowns</a></li>
+            <li><a href={url('/about/')}>About</a></li>
+            <li><a class="resume" href={site.resume.startsWith('http') ? site.resume : url(site.resume)}>Resume</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="footer">
+      <div class="wrap">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <div class="links">
+          <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a href={site.github} target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

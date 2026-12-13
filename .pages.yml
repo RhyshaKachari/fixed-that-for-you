@@ -1,0 +1,70 @@
+# Admin page config for Pages CMS (https://app.pagescms.org)
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: posts
+    label: Articles
+    type: collection
+    path: src/content/posts
+    filename: "{primary}.md"
+    view:
+      fields: [title, type, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: Wrap one or two words in *stars* to show them in lavender italics, e.g. Why Instamart's *cart nudges* work
+      - name: subtitle
+        label: One-line summary
+        type: string
+      - name: type
+        label: Type
+        type: select
+        required: true
+        default: teardown
+        options:
+          values:
+            - { value: teardown, label: Teardown }
+            - { value: improvement, label: Improvement idea }
+            - { value: review, label: Review }
+      - name: area
+        label: Area
+        type: string
+        description: e.g. Quick commerce, Onboarding, Growth
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: readTime
+        label: Read time (minutes)
+        type: number
+      - name: tldr
+        label: TL;DR bullets
+        type: string
+        list: true
+        description: Three short bullets for people who only skim
+      - name: metrics
+        label: Metrics row
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string, description: "e.g. Primary metric, Guardrail" }
+          - { name: value, label: Metric, type: string }
+      - name: draft
+        label: Draft (hidden from the site)
+        type: boolean
+        default: true
+      - name: body
+        label: Article
+        type: code
+        options:
+          language: markdown
+        description: See WRITING-GUIDE.md for screenshot blocks, comparisons and callouts

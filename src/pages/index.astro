@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { titleHtml, typeLabel, formatDate, url } from '../lib/utils';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const latest = posts[0];
+const counts = {
+  teardown: posts.filter((p) => p.data.type === 'teardown').length,
+  improvement: posts.filter((p) => p.data.type === 'improvement').length,
+  review: posts.filter((p) => p.data.type === 'review').length,
+};
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <div class="mono" style="color: var(--mint)">Engineer → Product</div>
+      <h1>I take products apart to see <em class="hl">why they work.</em></h1>
+      <p>Ex-Amazon and Google engineer writing teardowns, product reviews and improvement ideas for the apps people use every day.</p>
+      <div class="btns">
+        {latest && <a class="btn btn-primary" href={url(`/posts/${latest.id}/`)}>Read latest {typeLabel[latest.data.type].toLowerCase()}</a>}
+        <a class="btn btn-ghost" href={url('/about/')}>About me</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="wrap">
+    <div class="section-head">
+      <h2>Recent work</h2>
+      <div class="filters" role="group" aria-label="Filter by type">
+        <button data-filter="all" aria-pressed="true">All · {posts.length}</button>
+        <button data-filter="teardown" aria-pressed="false">Teardowns · {counts.teardown}</button>
+        <button data-filter="improvement" aria-pressed="false">Improvements · {counts.improvement}</button>
+        <button data-filter="review" aria-pressed="false">Reviews · {counts.review}</button>
+      </div>
+    </div>
+    <div class="grid">
+      {posts.map((p) => (
+        <a class="card" href={url(`/posts/${p.id}/`)} data-type={p.data.type}>
+          <span><span class={`tag t-${p.data.type}`}>{typeLabel[p.data.type]}</span></span>
+          <h3 set:html={titleHtml(p.data.title)} />
+          {p.data.subtitle && <p>{p.data.subtitle}</p>}
+          <div class="meta mono">
+            {p.data.readTime ? `${p.data.readTime} min · ` : ''}{p.data.area ? `${p.data.area} · ` : ''}{formatDate(p.data.date)}
+          </div>
+        </a>
+      ))}
+      <p class="empty" hidden>Nothing here yet. More coming soon.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('.card[data-type]');
+  const empty = document.querySelector<HTMLElement>('.empty');
+  function apply(f: string) {
+    let shown = 0;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+    cards.forEach((c) => {
+      const on = f === 'all' || c.dataset.type === f;
+      c.hidden = !on;
+      if (on) shown++;
+    });
+    if (empty) empty.hidden = shown > 0;
+  }
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)));
+  document.querySelectorAll<HTMLElement>('[data-filter-link]').forEach((a) =>
+    a.addEventListener('click', () => apply(a.dataset.filterLink!))
+  );
+</script>

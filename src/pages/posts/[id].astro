@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { titleHtml, plainTitle, typeLabel, formatDate, url } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const meta = [typeLabel[d.type], d.area, d.readTime ? `${d.readTime} min` : null, formatDate(d.date)]
+  .filter(Boolean).join(' · ');
+---
+<Base title={plainTitle(d.title)} description={d.subtitle}>
+  <article class="read">
+    <header class="post-head">
+      <a class="back" href={url('/#work')}>← All work</a>
+      <div class="mono">{meta}</div>
+      <h1 class="title" set:html={titleHtml(d.title)} />
+      {d.subtitle && <p class="sub">{d.subtitle}</p>}
+      {d.tldr && d.tldr.length > 0 && (
+        <div class="tldr">
+          <div class="mono">TL;DR</div>
+          <ul>{d.tldr.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      )}
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {d.metrics && d.metrics.length > 0 && (
+      <div class="metrics">
+        {d.metrics.map((m) => (
+          <div class="metric"><div class="mono">{m.label}</div><div>{m.value}</div></div>
+        ))}
+      </div>
+    )}
+
+    <nav class="post-nav" aria-label="More articles">
+      {older ? <a href={url(`/posts/${older.id}/`)}>← {plainTitle(older.data.title)}</a> : <span />}
+      {newer && <a class="next" href={url(`/posts/${newer.id}/`)}>Next: {plainTitle(newer.data.title)} →</a>}
+    </nav>
+  </article>
+</Base>

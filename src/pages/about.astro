@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+import { url } from '../lib/utils';
+---
+<Base title="About">
+  <section class="about read">
+    <div class="mono" style="color: var(--mint)">About</div>
+    <h1>Engineer by training, <em class="hl">product thinker</em> by habit.</h1>
+    <div class="prose">
+      <p>I'm Rhysha, a software engineer moving into product management. I've built features at Google and Amazon. At Amazon I worked on Alexa device infrastructure, from API migrations to device encryption, storage and device-to-cloud data.</p>
+      <p>Building things showed me how much depends on the decisions made before any code is written. This site is where I practise making those decisions: taking real products apart, working out why they're designed the way they are, and suggesting what I'd change and how I'd measure it.</p>
+      <p>B.Tech in Computer Science and AI, IIIT Lucknow.</p>
+      <p>
+        <a href={`mailto:${site.email}`}>Email me</a> ·
+        <a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href={site.resume.startsWith('http') ? site.resume : url(site.resume)}>Resume</a>
+      </p>
+    </div>
+  </section>
+</Base>
