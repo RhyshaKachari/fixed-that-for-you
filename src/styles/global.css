@@ -174,3 +174,13 @@ figcaption, .cap { font-size: 13px; color: var(--text-3); margin-top: 10px; }
   .compare { gap: 10px; }
   .prose blockquote p { font-size: 23px; }
 }
+
+/* never scroll sideways: wrap long words/links, let wide tables and code scroll inside themselves */
+.prose, .post-head, .card { overflow-wrap: anywhere; }
+.prose table { display: block; overflow-x: auto; }
+.prose pre { overflow-x: auto; max-width: 100%; background: var(--surface); padding: 16px; border-radius: 10px; font-size: 14px; }
+.prose img, .prose video, .prose iframe { max-width: 100%; height: auto; }
+
+/* empty state on the homepage before the first article */
+.empty-state { grid-column: 1 / -1; border: 1px dashed var(--line); border-radius: 14px; padding: 40px 24px; text-align: center; color: var(--text-2); }
+.empty-state .serif { font-size: 28px; line-height: 1.2; color: var(--text); margin: 8px 0 6px; }

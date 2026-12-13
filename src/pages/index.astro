@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { titleHtml, typeLabel, formatDate, url } from '../lib/utils';
+import { site } from '../site.config';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -19,7 +20,9 @@ const counts = {
       <h1>I take products apart to see <em class="hl">why they work.</em></h1>
       <p>Ex-Amazon and Google engineer writing teardowns, product reviews and improvement ideas for the apps people use every day.</p>
       <div class="btns">
-        {latest && <a class="btn btn-primary" href={url(`/posts/${latest.id}/`)}>Read latest {typeLabel[latest.data.type].toLowerCase()}</a>}
+        {latest
+          ? <a class="btn btn-primary" href={url(`/posts/${latest.id}/`)}>Read latest {typeLabel[latest.data.type].toLowerCase()}</a>
+          : <a class="btn btn-primary" href={`mailto:${site.email}`}>Get in touch</a>}
         <a class="btn btn-ghost" href={url('/about/')}>About me</a>
       </div>
     </div>
@@ -28,12 +31,12 @@ const counts = {
   <section id="work" class="wrap">
     <div class="section-head">
       <h2>Recent work</h2>
-      <div class="filters" role="group" aria-label="Filter by type">
+      {posts.length > 0 && <div class="filters" role="group" aria-label="Filter by type">
         <button data-filter="all" aria-pressed="true">All · {posts.length}</button>
         <button data-filter="teardown" aria-pressed="false">Teardowns · {counts.teardown}</button>
         <button data-filter="improvement" aria-pressed="false">Improvements · {counts.improvement}</button>
         <button data-filter="review" aria-pressed="false">Reviews · {counts.review}</button>
-      </div>
+      </div>}
     </div>
     <div class="grid">
       {posts.map((p) => (
@@ -46,7 +49,14 @@ const counts = {
           </div>
         </a>
       ))}
-      <p class="empty" hidden>Nothing here yet. More coming soon.</p>
+      {posts.length === 0 && (
+        <div class="empty-state">
+          <div class="mono" style="color: var(--mint)">In progress</div>
+          <p class="serif">First teardown coming soon.</p>
+          <p>Product teardowns, reviews and improvement ideas will appear here.</p>
+        </div>
+      )}
+      <p class="empty" hidden>Nothing in this category yet.</p>
     </div>
   </section>
 </Base>
