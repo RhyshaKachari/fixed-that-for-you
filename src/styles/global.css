@@ -221,3 +221,9 @@ figcaption, .cap { font-size: 13px; color: var(--text-3); margin-top: 10px; }
   .nav ul { gap: 11px; font-size: 13px; }
   .logo { font-size: 21px; }
 }
+
+/* feedback prompts */
+.prose .prompts-intro { color: var(--text); margin-bottom: 10px; }
+.prose .prompts { list-style: none; padding: 0; margin: 0; }
+.prose .prompts li { position: relative; padding-left: 22px; margin-bottom: 6px; color: var(--body); }
+.prose .prompts li::before { content: ''; position: absolute; left: 4px; top: .7em; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); }
