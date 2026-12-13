@@ -2,9 +2,9 @@ import { defineConfig } from 'astro/config';
 import remarkDirective from 'remark-directive';
 import remarkBlocks from './src/plugins/remark-blocks.mjs';
 
-// Repo: github.com/RhyshaKachari/why-it-works
-// -> served at https://rhyshakachari.github.io/why-it-works/
-const base = '/why-it-works';
+// Repo: github.com/RhyshaKachari/fixed-that-for-you
+// -> served at https://rhyshakachari.github.io/fixed-that-for-you/
+const base = '/fixed-that-for-you';
 
 export default defineConfig({
   site: 'https://rhyshakachari.github.io',
