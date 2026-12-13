@@ -184,3 +184,32 @@ figcaption, .cap { font-size: 13px; color: var(--text-3); margin-top: 10px; }
 /* empty state on the homepage before the first article */
 .empty-state { grid-column: 1 / -1; border: 1px dashed var(--line); border-radius: 14px; padding: 40px 24px; text-align: center; color: var(--text-2); }
 .empty-state .serif { font-size: 28px; line-height: 1.2; color: var(--text); margin: 8px 0 6px; }
+
+/* like / comment / share bar */
+.respond { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+.respond-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 15px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: border-color .15s, color .15s; }
+.pill:hover { border-color: var(--lavender); color: var(--lavender); }
+.pill-peach { border-color: var(--peach); color: var(--peach); margin-left: auto; }
+.pill-peach:hover { background: rgba(255, 181, 154, .08); color: var(--peach); border-color: var(--peach); }
+.comments { margin-top: 32px; scroll-margin-top: 24px; }
+.comments-label { color: var(--text-3); margin-bottom: 12px; }
+.respond + .post-nav { margin-top: 32px; }
+
+/* feedback page */
+.ask-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 28px 0; }
+.ask { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.ask .mono { color: var(--mint); }
+.ask p { margin: 6px 0 0; color: var(--body); font-size: 15px; line-height: 1.5; }
+.form-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 8px 0 24px; }
+.form-wrap iframe { width: 100%; height: 900px; border: 0; display: block; background: transparent; }
+.feedback-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.hint { color: var(--text-3); font-size: 14px; margin-top: 18px; }
+
+@media (max-width: 720px) {
+  .pill-peach { margin-left: 0; }
+}
+@media (max-width: 380px) {
+  .nav ul { gap: 11px; font-size: 13px; }
+  .logo { font-size: 21px; }
+}

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Reactions from '../../components/Reactions.astro';
 import { getCollection, render } from 'astro:content';
 import { titleHtml, plainTitle, typeLabel, formatDate, url } from '../../lib/utils';
 
@@ -44,6 +45,8 @@ const meta = [typeLabel[d.type], d.area, d.readTime ? `${d.readTime} min` : null
         ))}
       </div>
     )}
+
+    <Reactions />
 
     <nav class="post-nav" aria-label="More articles">
       {older ? <a href={url(`/posts/${older.id}/`)}>← {plainTitle(older.data.title)}</a> : <span />}

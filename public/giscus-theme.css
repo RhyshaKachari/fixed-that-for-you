@@ -1,0 +1,33 @@
+/* giscus theme matching the site palette (indigo, mint, lavender, peach) */
+@import url('https://giscus.app/themes/dark.css');
+
+main {
+  --color-canvas-default: #140F24;
+  --color-canvas-overlay: #1E1838;
+  --color-canvas-inset: #1E1838;
+  --color-canvas-subtle: #1E1838;
+  --color-fg-default: #ECE8F8;
+  --color-fg-muted: #B8B0D6;
+  --color-fg-subtle: #9C93BF;
+  --color-border-default: #2A2148;
+  --color-border-muted: #2A2148;
+  --color-neutral-muted: rgba(201, 184, 255, 0.15);
+  --color-accent-fg: #6EE7D2;
+  --color-accent-emphasis: #6EE7D2;
+  --color-accent-muted: rgba(110, 231, 210, 0.4);
+  --color-accent-subtle: rgba(110, 231, 210, 0.12);
+  --color-btn-primary-text: #140F24;
+  --color-btn-primary-bg: #FFB59A;
+  --color-btn-primary-border: #FFB59A;
+  --color-btn-primary-hover-bg: #FFC6B1;
+  --color-btn-primary-hover-border: #FFC6B1;
+  --color-btn-primary-disabled-text: rgba(20, 15, 36, 0.6);
+  --color-btn-primary-disabled-bg: rgba(255, 181, 154, 0.5);
+  --color-btn-bg: #1E1838;
+  --color-btn-border: #2A2148;
+  --color-btn-hover-bg: #2A2148;
+  --color-btn-text: #ECE8F8;
+}
+
+main .gsc-reactions-count,
+main .gsc-comments-count { font-family: 'JetBrains Mono', ui-monospace, monospace; }

@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+
+const form = site.feedbackForm.trim();
+// Turn a Google Form share link into its embeddable version
+const embed = form.includes('docs.google.com/forms') && !form.includes('embedded=true')
+  ? form.replace(/\/viewform.*$/, '/viewform') + '?embedded=true'
+  : form.includes('tally.so/r/')
+    ? form.replace('tally.so/r/', 'tally.so/embed/') + '?transparentBackground=1&dynamicHeight=1'
+    : form;
+const subject = encodeURIComponent('Feedback on your teardowns');
+---
+<Base title="Feedback" description="Tell Rhysha what to improve in her product teardowns and reviews.">
+  <section class="about read">
+    <div class="mono" style="color: var(--mint)">Feedback</div>
+    <h1>Help me make these <em class="hl">sharper.</em></h1>
+    <div class="prose">
+      <p>I'm learning in public, so honest feedback helps most. Tell me what worked, what didn't, and what you'd change about any teardown or review on this site.</p>
+    </div>
+
+    <div class="ask-grid">
+      <div class="ask"><div class="mono">Analysis</div><p>Did I miss a reason something works or fails?</p></div>
+      <div class="ask"><div class="mono">Ideas</div><p>Would my improvement actually move the metric?</p></div>
+      <div class="ask"><div class="mono">Writing</div><p>Too long, unclear, or hard to skim anywhere?</p></div>
+      <div class="ask"><div class="mono">Next up</div><p>Which product should I tear down next?</p></div>
+    </div>
+
+    {embed ? (
+      <div class="form-wrap">
+        <iframe src={embed} title="Feedback form" loading="lazy">Loading…</iframe>
+      </div>
+    ) : null}
+
+    <div class="feedback-actions">
+      <a class="btn btn-primary" href={`mailto:${site.email}?subject=${subject}`}>Email your feedback</a>
+      <a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="noopener">Message me on LinkedIn</a>
+    </div>
+    <p class="hint">To comment on a specific article, use the comments at the end of that article.</p>
+  </section>
+</Base>
