@@ -9,6 +9,7 @@ const embed = form.includes('docs.google.com/forms') && !form.includes('embedded
   : form.includes('tally.so/r/')
     ? form.replace('tally.so/r/', 'tally.so/embed/') + '?transparentBackground=1&dynamicHeight=1'
     : form;
+const isTally = embed.includes('tally.so');
 const subject = encodeURIComponent('Feedback on your teardowns');
 ---
 <Base title="Feedback" description="Tell Rhysha what to improve in her product teardowns and reviews.">
@@ -26,11 +27,17 @@ const subject = encodeURIComponent('Feedback on your teardowns');
       <div class="ask"><div class="mono">Next up</div><p>Which product should I tear down next?</p></div>
     </div>
 
-    {embed ? (
+    {embed && isTally && (
+      <div class="form-wrap form-tally">
+        <iframe data-tally-src={embed} title="Feedback form" loading="lazy"></iframe>
+        <script is:inline async src="https://tally.so/widgets/embed.js"></script>
+      </div>
+    )}
+    {embed && !isTally && (
       <div class="form-wrap">
         <iframe src={embed} title="Feedback form" loading="lazy">Loading…</iframe>
       </div>
-    ) : null}
+    )}
 
     <div class="feedback-actions">
       <a class="btn btn-primary" href={`mailto:${site.email}?subject=${subject}`}>Email your feedback</a>
