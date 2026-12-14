@@ -54,3 +54,14 @@ const meta = [typeLabel[d.type], d.area, d.readTime ? `${d.readTime} min` : null
     </nav>
   </article>
 </Base>
+
+<script>
+  // Label each table cell with its column heading, so tables can stack into cards on phones
+  document.querySelectorAll('.prose table').forEach((table) => {
+    const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent?.trim() || '');
+    table.querySelectorAll('tbody tr').forEach((tr) =>
+      tr.querySelectorAll('td').forEach((td, i) => td.setAttribute('data-label', heads[i] || ''))
+    );
+    table.classList.add('stackable');
+  });
+</script>

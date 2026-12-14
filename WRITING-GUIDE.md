@@ -48,6 +48,21 @@ Normal paragraph text. **Bold** for emphasis.
 ::compare{before="/images/my-article/before.png" after="/images/my-article/after.png" beforeLabel="Today" afterLabel="My proposal"}
 ```
 
+## Bar chart
+
+```md
+:::bars{title="Chart headline" caption="What it shows and the source" total="136"}
+- First label | 38
+- Second label | 30
+:::
+```
+
+The top bar is mint. With `total`, values show as a percentage plus the count.
+
+## Tables
+
+Normal Markdown tables. On phones each row turns into a small card automatically.
+
 ## Callouts
 
 ```md

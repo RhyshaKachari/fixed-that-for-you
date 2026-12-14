@@ -125,6 +125,39 @@ export default function remarkBlocks(options = {}) {
         return;
       }
 
+      if (node.name === 'bars') {
+        // :::bars{title="..." caption="..." total="136" unit="reviews"}
+        // - Label | 38
+        // :::
+        const list = node.children.find((c) => c.type === 'list');
+        const textOf = (n) => (n.value ? n.value : (n.children || []).map(textOf).join(''));
+        const rows = (list ? list.children : [])
+          .map((li) => textOf(li).split('|').map((s) => s.trim()))
+          .filter((r) => r.length === 2 && !Number.isNaN(parseFloat(r[1])))
+          .map(([label, v]) => ({ label, value: parseFloat(v) }));
+        const peak = Math.max(1, ...rows.map((r) => r.value));
+        const total = a.total ? parseFloat(a.total) : null;
+        const kids = [];
+        if (a.title) kids.push(el('div', 'bars-title', [txt(a.title)]));
+        rows.forEach((r, i) => {
+          const pct = total ? Math.round((r.value / total) * 100) : null;
+          const label = pct !== null ? `${pct}% (${r.value})` : String(r.value);
+          kids.push(
+            el('div', 'bar-row' + (i === 0 ? ' bar-top' : ''), [
+              el('span', 'bar-label', [txt(r.label)]),
+              el('span', 'bar-track', [
+                el('span', 'bar-fill', [], { style: `width:${((r.value / peak) * 100).toFixed(1)}%` }),
+              ]),
+              el('span', 'bar-value', [txt(label)]),
+            ], { title: `${r.label}: ${r.value}${total ? ` of ${total}` : ''}${a.unit ? ' ' + a.unit : ''}` })
+          );
+        });
+        const children = [el('div', 'bars', kids)];
+        if (a.caption) children.push(el('figcaption', null, [txt(a.caption)]));
+        parent.children[index] = rawHast('figure', 'bars-figure', children);
+        return;
+      }
+
       if (node.name === 'improvement' || node.name === 'insight') {
         const label = a.label || (node.name === 'improvement' ? 'My improvement' : 'Key insight');
         parent.children[index] = wrap('aside', 'callout callout-' + node.name, [
